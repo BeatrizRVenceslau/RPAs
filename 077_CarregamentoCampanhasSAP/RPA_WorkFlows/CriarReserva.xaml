@@ -1,0 +1,283 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Criar_Reserva" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_movFornecimento" Type="InArgument(x:String)" />
+    <x:Property Name="in_dtReservas" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="out_Result" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Criar_Reserva_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Platform.Triggers</x:String>
+      <x:String>UiPath.Platform.Triggers.Scope</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Criar_Reserva" sap:VirtualizedContainerService.HintSize="1540,3750" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="index" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="SAP Easy Access  SAP R3" sap:VirtualizedContainerService.HintSize="570,3727" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" ScopeGuid="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="536,3413" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="502,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Vai a MB21&quot;]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LogMessage>
+            <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window" sap:VirtualizedContainerService.HintSize="502,57" sap2010:WorkflowViewState.IdRef="MaximizeWindow_1" />
+            <uix:NSetText DisplayName="Set Text 'OkCodeField okcd'" sap:VirtualizedContainerService.HintSize="502,194" sap2010:WorkflowViewState.IdRef="NSetText_1" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="MB21" Version="V4">
+              <uix:NSetText.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="62, 51, 142, 24" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;sap id='tbar[0]/okcd' /&gt;" Guid="0646d456-dd76-474e-9f66-f5424d4e0254" InformativeScreenshot="85e80a487e656b3cee65fbd2a79277e8.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access  -  Menu usuário p/ RPASV03 RPASV03' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSetText.Target>
+            </uix:NSetText>
+            <uix:NSAPClickToolbarButton DisplayName="Click Toolbar Button 'Button Continuar'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NSAPClickToolbarButton_1" Item="Continuar" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Version="V4">
+              <uix:NSAPClickToolbarButton.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="14">
+                  <x:String>Continuar</x:String>
+                  <x:String>Fechar campo de comandos</x:String>
+                  <x:String xml:space="preserve">Efetuar logoff   (Shift+F3)</x:String>
+                  <x:String xml:space="preserve">Imprimir   (Ctrl+P)</x:String>
+                  <x:String xml:space="preserve">Procurar   (Ctrl+F)</x:String>
+                  <x:String xml:space="preserve">Continuar procurando   (Ctrl+G)</x:String>
+                  <x:String xml:space="preserve">1ª página   (Ctrl+Page up)</x:String>
+                  <x:String xml:space="preserve">Página anterior   (Page up)</x:String>
+                  <x:String xml:space="preserve">Página seguinte   (Page down)</x:String>
+                  <x:String xml:space="preserve">Última página   (Ctrl+Page down)</x:String>
+                  <x:String>Abrir janela</x:String>
+                  <x:String>Cria uma ligação</x:String>
+                  <x:String xml:space="preserve">Ajuda   (F1)</x:String>
+                  <x:String>Ajustar layout local (Alt+F12)</x:String>
+                </scg:List>
+              </uix:NSAPClickToolbarButton.Items>
+              <uix:NSAPClickToolbarButton.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="30, 50, 22, 22" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;sap id='tbar[0]/btn[0]' /&gt;" Guid="0db5ac12-6576-4c66-843e-1f0c2bfed07b" InformativeScreenshot="efd500d463a5c5929545b5841741e707.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access  -  Menu usuário p/ RPASV03 RPASV03' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSAPClickToolbarButton.Target>
+            </uix:NSAPClickToolbarButton>
+            <uix:NSetText DisplayName="Set Text 'Movimento'" sap:VirtualizedContainerService.HintSize="502,194" sap2010:WorkflowViewState.IdRef="NSetText_2" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[in_movFornecimento]" Version="V4">
+              <uix:NSetText.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="179, 225, 27, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;sap id='usr/ctxtRM07M-BWART' /&gt;" Guid="e4c16f85-fe69-4c97-9963-ae4c1d6bff61" InformativeScreenshot="552030d1f9f274f787ca4902e580e128.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Criar reserva: tela inicial' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSetText.Target>
+            </uix:NSetText>
+            <uix:NSetText DisplayName="Set Text 'ZASA'" sap:VirtualizedContainerService.HintSize="502,194" sap2010:WorkflowViewState.IdRef="NSetText_3" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="ZASA" Version="V4">
+              <uix:NSetText.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="179, 247, 34, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;sap id='usr/ctxtRM07M-WERKS' /&gt;" Guid="e60e154f-2f18-4917-8b4a-0c19b983a09e" InformativeScreenshot="069cddeca099266a2b82f4173747657c.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Criar reserva: tela inicial' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSetText.Target>
+            </uix:NSetText>
+            <uix:NSAPClickToolbarButton DisplayName="Click Toolbar Button 'Button New Items (F7)'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NSAPClickToolbarButton_2" Item="Itens novos   (F7)" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Version="V4">
+              <uix:NSAPClickToolbarButton.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="2">
+                  <x:String xml:space="preserve">Itens novos   (F7)</x:String>
+                  <x:String xml:space="preserve">Item novo...   (F8)</x:String>
+                </scg:List>
+              </uix:NSAPClickToolbarButton.Items>
+              <uix:NSAPClickToolbarButton.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="32, 123, 20, 20" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;sap id='tbar[1]/btn[7]' /&gt;" Guid="fb3ad432-9ade-4918-b90e-8cff5d227016" InformativeScreenshot="73397b91db076df3ea8a73da8cb64ace.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Criar reserva: tela inicial' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSAPClickToolbarButton.Target>
+            </uix:NSAPClickToolbarButton>
+            <uix:NSetText DisplayName="Set Text 'Recipiente'" sap:VirtualizedContainerService.HintSize="502,194" sap2010:WorkflowViewState.IdRef="NSetText_4" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[in_dtReservas.Rows(0)(&quot;GLN&quot;).ToString.Trim]" Version="V4">
+              <uix:NSetText.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="445, 181, 90, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;sap id='usr/txtRKPF-WEMPF' /&gt;" Guid="9d870394-8961-4bab-8f59-8fe2402d2fab" InformativeScreenshot="6d373aebbb2a24ac166a67373a612b12.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Create Reservation: New Items' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSetText.Target>
+            </uix:NSetText>
+            <uix:NSetText DisplayName="Set Text 'Centro de Custos'" sap:VirtualizedContainerService.HintSize="502,194" sap2010:WorkflowViewState.IdRef="NSetText_5" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[in_dtReservas.Rows(0)(&quot;Centro de Custos&quot;).ToString.Trim]" Version="V4">
+              <uix:NSetText.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="144, 203, 76, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;sap id='usr/subBLOCK:SAPLKACB:1001/ctxtCOBL-KOSTL' /&gt;" Guid="675c7213-3b8a-4571-b6fd-3c99f5d440a8" InformativeScreenshot="981b7a9252b0a16984e49a5a1d7f6ce0.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Criar reserva: itens novos' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSetText.Target>
+            </uix:NSetText>
+            <Assign sap:VirtualizedContainerService.HintSize="502,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[index]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">0</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_dtReservas]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="502,1111" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+              <ui:ForEachRow.Body>
+                <ActivityAction x:TypeArguments="sd:DataRow">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="468,915" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Material'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,250" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="Simulate" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[CurrentRow(&quot;Cod. Produto&quot;).ToString]" Version="V4">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="81, 291, 146, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="[string.Format(&quot;&lt;sap id='usr/sub:SAPMM07R:0521/ctxtRESB-MATNR[{0},7]' /&gt;&quot;, index)]" Guid="e4963288-a109-4759-9169-b8765e21bac3" ImageBase64="" InformativeScreenshot="fc0f02513435e364443239c94043a782.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Create Reservation: Collective Processing' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Quantidade'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,250" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[CurrentRow(&quot;Quant CX&quot;).ToString]" Version="V4">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="214, 291, 125, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="[string.Format(&quot;&lt;sap id='usr/sub:SAPMM07R:0521/txtRESB-ERFMG[{0},26]' /&gt;&quot;, index)]" Guid="934bb7ba-fa11-4ce8-9b7a-109c27a7f12f" ImageBase64="" InformativeScreenshot="aa213ed54e602f5598f684a188dec8f9.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Create Reservation: Collective Processing' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Deposito'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,250" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="Simulate" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Text="[&quot;000&quot;+CurrentRow(&quot;Armazem&quot;).ToString]" Version="V4">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="403, 291, 34, 20" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="[string.Format(&quot;&lt;sap id='usr/sub:SAPMM07R:0521/ctxtRESB-LGORT[{0},53]' /&gt;&quot;, index)]" Guid="b162e97c-3979-4890-8d45-b842ef7fec99" ImageBase64="" InformativeScreenshot="3b90772eb5a1a3f16d27ae5326adaa38.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Create Reservation: Collective Processing' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[index]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[index + 1]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEachRow.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ForEachRow>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Registrar (Ctrl+…'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Version="V4">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="230, 50, 22, 22" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;sap id='tbar[0]/btn[11]' /&gt;" Guid="9b55074b-beee-4f3d-a609-44c3b9d64184" InformativeScreenshot="6cf2e4cff3990d9354bba8aea898eda2.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='Criar reserva: itens novos' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button Encerrar (Shift+…'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="54a71dfb-e0cb-4f44-acfb-7585a0e3a5fc" Version="V4">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="286, 50, 22, 22" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;sap id='tbar[0]/btn[15]' /&gt;" Guid="ab51f208-abc0-452c-ab5a-5e65dea9c405" InformativeScreenshot="fa7c670805654163342449496a2dedd7.png" ScopeSelectorArgument="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="502,168" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Dados Reserva inseridos em SAP - Não pode repetir a partir daqui&quot;]" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1048" ContentHash="qlePu-aSOkS_FZqxhPOW3w" FilePath="C:\Program Files\SAP\FrontEnd\SAPGUI\saplogon.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG/SURBVFhH7ZTLSwJRGMVnHa2k9S3IFmGWta3s/4i2EVrhslY5GAXZNFaEBTFGRMkoEbUKKlKKErW34bLXWKRQbmrpF1fH8U70mFHRzfzgLAaGOec7891LURoaGtUm7a/Vpf21dVVSDbW71hcbWWaFSmpsmRGuvT0Xb36dgZrjHCnEnkOl1OiKAsPZn158zZ3ZX1DJAHpXFJwcnUz4DDnzSgbQuyLY/PmO7zATK1gIUM+eQb83BlbvFVg3LnPyilLxbNm4BLPrCBATJsyztQsvvuYumTkZoGEmDKn3TyiVQDQOptF1QM6QZO7k6FeBNxZqJ5ECMGFIvhUfIJPJQCByC4ZhN6CJACD2DJqk2tu7v/tKyAN8fP+uIrD5XugGjEPzonlu8unfaicpR4DDcAyMg3OAHPvZyfO1P/Ktf5tjZAFU7gCeHJsbLLNQP34g1T7N0Yl73vR77STSKWAi0O8JwuDiDljd24o0sLAFLbYlQKJ5rnb6/9pJZPfA1CmgySCgCYXC706dyGp/4NuUm2PKcRGJtQuqzTGlBhBrT6iqnaSUAPnaFS/cTxyv9wY9K/Z4MdpctUUVHTUNDQ2NP/gCehJ6Lwf1ROAAAAAASUVORK5CYII=" InformativeScreenshot="fc29ecb6fe0a9e7a93a37f22dd24f0da.png" Reference="J4sz7SjsB0-tJLgdc2SGAg/RgxpqkIznEeZuQTgJZAVXw" Selector="&lt;wnd app='saplogon.exe' cls='SAP_FRONTEND_SESSION' title='SAP Easy Access  SAP R/3' /&gt;" Title="Create Reservation: Initial Screen" Version="V1" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
